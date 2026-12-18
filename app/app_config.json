@@ -190,15 +190,15 @@
   "fakten": [
     [
       "Grundmodell",
-      "OpenAI Whisper large-v3 (1.5 Mrd. Parameter)"
+      "OpenAI Whisper large-v3 (1,5 Mrd. Parameter)"
     ],
     [
       "Training",
-      "LoRA-Feinabstimmung auf einer NVIDIA A40, rund 2.5 Stunden"
+      "LoRA-Feinabstimmung auf einer NVIDIA A40, rund 2,5 Stunden"
     ],
     [
       "Daten",
-      "79 h Berner Grossrat (SPC_R, CC BY 4.0), 4.8 h Dialektaufnahmen aus 17 Kantonen (FHNW, MIT) und eigene Aufnahmen mit Alltagswortschatz"
+      "79 h Berner Grossrat (SPC_R, CC BY 4.0), 4,8 h Dialektaufnahmen aus 17 Kantonen (FHNW, MIT) und eigene Aufnahmen mit Alltagswortschatz"
     ],
     [
       "Test",

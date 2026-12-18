@@ -117,7 +117,7 @@ function renderCantons(kt, erg) {
     const db = el("i", "db-dot b"); db.style.left = x(r.modell);
     tr.append(line, da, db);
     const val = el("span", "db-val"); val.setAttribute("role", "cell");
-    val.append(el("span", "a", (r.basis * 100).toFixed(1)), document.createTextNode(" → "), el("b", null, (r.modell * 100).toFixed(1)));
+    val.append(el("span", "a", (r.basis * 100).toFixed(1).replace(".", ",")), document.createTextNode(" → "), el("b", null, (r.modell * 100).toFixed(1).replace(".", ",")));
     row.append(name, tr, val);
     const tipText = `${r.name || KT[r.kt] || r.kt}${r.n ? ` (${r.n} Aufnahmen)` : ""}\nWhisper: ${pct(r.basis)}\n${INFO.name}: ${pct(r.modell)}`;
     const show = (e) => {
