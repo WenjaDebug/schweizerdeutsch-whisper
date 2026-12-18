@@ -4,6 +4,7 @@ language:
   - de
 license: {{lizenz}}
 base_model: openai/whisper-large-v3
+base_model_relation: finetune
 pipeline_tag: automatic-speech-recognition
 library_name: transformers
 datasets:

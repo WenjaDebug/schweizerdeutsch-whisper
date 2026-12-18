@@ -4,6 +4,7 @@ language:
   - de
 license: {{lizenz}}
 base_model: {{hf_user}}/{{model_repo}}
+base_model_relation: quantized
 pipeline_tag: automatic-speech-recognition
 library_name: ctranslate2
 tags:
