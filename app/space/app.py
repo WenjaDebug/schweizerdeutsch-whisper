@@ -67,8 +67,8 @@ def _cpu_modell():
     return _cpu
 
 
-def _auf_cpu(audio):
-    segs, _ = _cpu_modell().transcribe(audio, language="de", task="transcribe", beam_size=1,
+def _auf_cpu(audio, beam_size):
+    segs, _ = _cpu_modell().transcribe(audio, language="de", task="transcribe", beam_size=beam_size,
                                        vad_filter=len(audio) > 30 * SR, condition_on_previous_text=False)
     for s in segs:
         if s.no_speech_prob > 0.6 and s.avg_logprob < -1.0:
@@ -136,7 +136,7 @@ class GPUEngine(engine.Engine):
                 if not _ist_kontingent(e):
                     raise
                 print(f"GPU nicht verfügbar ({type(e).__name__}), rechne auf der CPU", flush=True)
-                teile = _auf_cpu(audio)
+                teile = _auf_cpu(audio, beam_size)  # gleiche Suche wie auf der GPU
             for start, end, text in teile:
                 if text and (bereiche is None or _hat_sprache(start, end, bereiche, len(audio) / SR)):
                     yield {"start": start, "end": end, "text": text}
