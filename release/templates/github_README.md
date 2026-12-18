@@ -2,7 +2,7 @@
 
 **Spracherkennung für Schweizerdeutsch.** Ein feinabgestimmtes Whisper-large-v3-Modell hört Schweizerdeutsch
 und schreibt hochdeutschen Text, dazu eine Web-App für Handy und Computer und ein Diktier-Programm, das direkt
-in Word und jedes andere Programm schreibt. Trainiert ausschliesslich mit frei lizenzierten Daten.
+in Word und jedes andere Programm schreibt. Trainiert mit frei lizenzierten Daten und wenigen eigenen Aufnahmen.
 
 *Swiss German speech recognition: a Whisper large-v3 fine-tune (LoRA) that turns Swiss German speech into
 Standard German text, with a mobile-friendly web app and a push-to-talk dictation tool. English summary below.*
@@ -49,7 +49,7 @@ python app/diktat.py --model {{hf_user}}/{{ct2_repo}}          # Diktieren (pip 
 
 | Schritt | Was | Ergebnis (WER) |
 |---|---|---|
-| 1 | Baselines gemessen (Stichproben) (Whisper tiny, small, large-v3) auf SPC_R | tiny 0.82, small 0.39, large-v3 0.18 |
+| 1 | Baselines auf SPC_R gemessen (Whisper tiny, small, large-v3, Stichproben) | tiny 0.82, small 0.39, large-v3 0.18 |
 | 2 | Whisper small auf dem Mac weitertrainiert (100–2000 Clips) | small 0.39 → 0.18 |
 | 3 | Whisper large-v3 mit LoRA auf einer Cloud-GPU (RunPod A40), nur Berner Daten | 0.180 → 0.121 |
 | 4 | Dialekt-Testset nach Personen aufgeteilt, Dialektdaten dazu (Lauf 3) | Dialekte 0.235 → 0.196, fast jede Region besser |

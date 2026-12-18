@@ -38,7 +38,7 @@ Verglichen wird immer mit dem unveränderten Whisper large-v3 auf genau denselbe
 
 {{tab_gesamt_de}}
 
-**Dialekt-Testset nach Kanton** (WER, Original → dieses Modell):
+{{kanton_titel_de}}
 
 {{tab_kantone}}
 
@@ -56,7 +56,7 @@ out = asr("aufnahme.wav", generate_kwargs={"language": "german", "task": "transc
 print(out["text"])
 ```
 
-Schneller (etwa doppelt so schnell, gleiche Genauigkeit) mit faster-whisper:
+Etwa doppelt so schnell, auch auf der CPU, mit faster-whisper:
 
 ```python
 from faster_whisper import WhisperModel
@@ -75,7 +75,7 @@ print(" ".join(s.text.strip() for s in segments))
 | Trainierte Parameter | 57.7 Mio. (3.6 %) |
 | Daten | SPC_R ({{spc_stunden}} h, Berner Grossrat) + Trainingsteil des FHNW-Dialekt-Testsets ({{dialekt_aufnahmen}} Aufnahmen von {{dialekt_personen}} Personen, {{dialekt_stunden}} h, {{dialekt_wiederholung}}x gewichtet){{zusatzdaten_de}} |
 | Lernrate / Batch | {{lernrate}} / {{batch}} |
-| Bester Stand | Schritt {{bester_schritt}} (früher Stopp nach Validierung) |
+| Bester Stand | Schritt {{bester_schritt}} von 1600 (ausgewählt nach Validierung) |
 | Hardware | {{gpu}} |
 
 Das FHNW-Dialekt-Testset wurde **nach Personen** aufgeteilt: Die Personen im Testteil
@@ -106,6 +106,7 @@ eine Veröffentlichung erlaubt:
   [i4ds/spc_r](https://huggingface.co/datasets/i4ds/spc_r), **CC BY 4.0**.
 - **All Swiss German Dialects Test Set**, FHNW i4ds, **MIT-Lizenz**
   ([cs.technik.fhnw.ch/i4ds-datasets](https://cs.technik.fhnw.ch/i4ds-datasets)).
+- **Eigene Aufnahmen** mit Alltagswortschatz, 17 min, nur fürs Training verwendet und nicht veröffentlicht.
 
 Herzlichen Dank an die FHNW für die offenen Datensätze.
 
@@ -114,8 +115,8 @@ Herzlichen Dank an die FHNW für die offenen Datensätze.
 # English
 
 This model listens to **Swiss German** and writes **Standard German text**. It is a LoRA fine-tune of
-[openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3), trained only on openly licensed data
-(Bernese parliament debates and recordings from all Swiss German dialect regions).
+[openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3), trained on openly licensed data
+(Bernese parliament debates and recordings from all Swiss German dialect regions) plus 17 minutes of our own recordings.
 
 - **Version:** {{version}}
 - **Live demo:** [{{hf_user}}/{{space_repo}}](https://huggingface.co/spaces/{{hf_user}}/{{space_repo}})
@@ -128,7 +129,7 @@ WER = word error rate (lower is better), BLEU (higher is better), against unmodi
 
 {{tab_gesamt_en}}
 
-The per-canton table above shows WER for each canton (original → this model).
+{{kanton_titel_en}}
 
 ## Training
 
@@ -149,5 +150,5 @@ best checkpoint at step {{bester_schritt}}, {{gpu}}.
 
 ## Data and licenses
 
-Model license: **{{lizenz_name}}**. Training data: SPC_R ([i4ds/spc_r](https://huggingface.co/datasets/i4ds/spc_r), CC BY 4.0)
+Model license: **{{lizenz_name}}**. Training data: our own recordings (17 min, not published), SPC_R ([i4ds/spc_r](https://huggingface.co/datasets/i4ds/spc_r), CC BY 4.0)
 and the FHNW *All Swiss German Dialects Test Set* (MIT), both by FHNW i4ds. Base model: Whisper large-v3 (OpenAI, MIT).

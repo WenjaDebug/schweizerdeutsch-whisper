@@ -80,9 +80,22 @@ n_dia = modell["ALLE"][2]
 d_bw, d_bb = basis["ALLE"][:2]
 d_mw, d_mb = modell["ALLE"][:2]
 
+# Gesamtzahlen direkt aus dem Trainingslauf (wenn die Einzel-CSVs des Laufs fehlen).
+# Die Kantonswerte kommen dann aus der CSV in dialekt_csv_modell (Lauf in "kantone_lauf").
+ges = erg.get("gesamt")
+kantone_lauf = erg.get("kantone_lauf")
+if ges:
+    d_mw, d_mb = ges["dialekt_wer"], ges["dialekt_bleu"]
+    spc_wer, spc_bleu = ges["spc_wer"], ges.get("spc_bleu")
+
 
 def rel(a, b):
     return f"−{100 * (a - b) / a:.0f} %"
+
+
+def spc_zelle(w, b, fett=False):
+    t = f"WER {w:.3f}" + (f" · BLEU {b:.1f}" if b is not None and spc_bleu is not None else "")
+    return f"**{t}**" if fett else t
 
 
 tab_de = (
@@ -90,20 +103,21 @@ tab_de = (
     "|---|---|---|---|\n"
     f"| Alle Dialektregionen (FHNW, {n_dia} Aufnahmen, 17 Kantone) | WER {d_bw:.3f} · BLEU {d_bb:.1f} | "
     f"**WER {d_mw:.3f} · BLEU {d_mb:.1f}** | {rel(d_bw, d_mw)} |\n"
-    f"| Berner Grossrat (SPC_R-Test, {len(spc_rows)} Ausschnitte) | WER {spc_b_wer:.3f} · BLEU {spc_b_bleu:.1f} | "
-    f"**WER {spc_wer:.3f} · BLEU {spc_bleu:.1f}** | {rel(spc_b_wer, spc_wer)} |"
+    f"| Berner Grossrat (SPC_R-Test, {len(spc_rows)} Ausschnitte) | {spc_zelle(spc_b_wer, spc_b_bleu)} | "
+    f"{spc_zelle(spc_wer, spc_bleu, True)} | {rel(spc_b_wer, spc_wer)} |"
 )
 tab_en = (
     "| Test set | Whisper large-v3 (original) | This model | Relative WER reduction |\n"
     "|---|---|---|---|\n"
     f"| All dialect regions (FHNW, {n_dia} recordings, 17 cantons) | WER {d_bw:.3f} · BLEU {d_bb:.1f} | "
     f"**WER {d_mw:.3f} · BLEU {d_mb:.1f}** | {rel(d_bw, d_mw)} |\n"
-    f"| Bern parliament (SPC_R test, {len(spc_rows)} clips) | WER {spc_b_wer:.3f} · BLEU {spc_b_bleu:.1f} | "
-    f"**WER {spc_wer:.3f} · BLEU {spc_bleu:.1f}** | {rel(spc_b_wer, spc_wer)} |"
+    f"| Bern parliament (SPC_R test, {len(spc_rows)} clips) | {spc_zelle(spc_b_wer, spc_b_bleu)} | "
+    f"{spc_zelle(spc_wer, spc_bleu, True)} | {rel(spc_b_wer, spc_wer)} |"
 )
 
 kant = sorted((k for k in modell if len(k) == 2), key=lambda k: -basis[k][0])
-zeilen = ["| Kanton | Aufnahmen | Original | Dieses Modell | Fehler weniger |", "|---|---|---|---|---|"]
+spalte = kantone_lauf or "Dieses Modell"
+zeilen = [f"| Kanton | Aufnahmen | Original | {spalte} | Fehler weniger |", "|---|---|---|---|---|"]
 for k in kant:
     bw, mw, n = basis[k][0], modell[k][0], modell[k][2]
     zeilen.append(f"| {KANTONE.get(k, k)} ({k}) | {n} | {bw:.3f} | **{mw:.3f}** | {rel(bw, mw) if mw < bw else ('±0 %' if mw == bw else f'+{round((mw - bw) / bw * 100)} % (nur {n} Aufnahmen)')} |")
@@ -112,9 +126,20 @@ tab_kant = "\n".join(zeilen)
 gross = [k for k in kant if modell[k][2] >= 40]
 top = sorted(gross, key=lambda k: -(basis[k][0] - modell[k][0]) / basis[k][0])[:3]
 top_kantone = ", ".join(f"{KANTONE[k]} {basis[k][0]:.3f} → {modell[k][0]:.3f}" for k in top)
+if kantone_lauf:
+    top_kantone += f" (Kantonswerte von {kantone_lauf})"
 
 werte = {k: v for k, v in cfg.items() if isinstance(v, str)}
 werte.update({k: str(v) for k, v in cfg["modell"].items()})
+if kantone_lauf:
+    kanton_titel_de = (f"**Dialekt-Testset nach Kanton** (WER, Original → {kantone_lauf}). Die Werte pro Kanton stammen von "
+                       f"{kantone_lauf}, der direkten Vorgängerversion mit gleicher Methode und denselben öffentlichen Daten "
+                       f"(gesamt WER {modell['ALLE'][0]:.3f}, diese Version {d_mw:.3f}):")
+    kanton_titel_en = f"Per-canton WER in the German section above is from {kantone_lauf}, the direct predecessor with the same method and public data (overall WER {modell['ALLE'][0]:.3f}; this version {d_mw:.3f})."
+else:
+    kanton_titel_de = "**Dialekt-Testset nach Kanton** (WER, Original → dieses Modell):"
+    kanton_titel_en = "The per-canton table above shows WER for each canton (original → this model)."
+werte.update({"kanton_titel_de": kanton_titel_de, "kanton_titel_en": kanton_titel_en})
 werte.update({"tab_gesamt_de": tab_de, "tab_gesamt_en": tab_en, "tab_kantone": tab_kant, "top_kantone": top_kantone})
 if werte.get("zusatzdaten_de"):
     werte["zusatzdaten_de"] = ", " + werte["zusatzdaten_de"]
@@ -136,7 +161,7 @@ def schreibe(vorlage, ziel):
 out = HIER / "out"
 T = HIER / "templates"
 print(f"Version: {cfg['modell']['version']}")
-print(f"Dialekt-Test: {d_bw:.3f}/{d_bb:.1f} -> {d_mw:.3f}/{d_mb:.1f}   SPC_R: {spc_b_wer:.3f}/{spc_b_bleu:.1f} -> {spc_wer:.3f}/{spc_bleu:.1f}")
+print(f"Dialekt-Test: {d_bw:.3f}/{d_bb:.1f} -> {d_mw:.3f}/{d_mb:.1f}   SPC_R: {spc_b_wer:.3f} -> {spc_wer:.3f}")
 schreibe(T / "model_README.md", out / "model" / "README.md")
 schreibe(T / "ct2_README.md", out / "ct2" / "README.md")
 schreibe(T / "github_README.md", REPO / "README.md")

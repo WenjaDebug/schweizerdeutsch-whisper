@@ -4,6 +4,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+
 const els = {
   recorder: $("recorder"), recBtn: $("rec-btn"), timer: $("timer"), status: $("status-text"),
   wave: $("wave"), fileIn: $("file-in"), examples: $("examples"), chips: $("chips"),

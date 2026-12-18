@@ -23,7 +23,7 @@
       "modell": 0.108
     }
   ],
-  "ergebnisse_hinweis": "Wortfehlerrate (WER): Anteil falscher Wörter. Weniger ist besser. Vergleich: Whisper large-v3 von OpenAI ohne Training.",
+  "ergebnisse_hinweis": "Wortfehlerrate (WER): Anteil falscher Wörter. Weniger ist besser. Vergleich: Whisper large-v3 von OpenAI ohne Training. Die Gesamtzeile zeigt die aktuelle Version (Lauf 6), die Kantone die Vorgängerversion Lauf 5 mit gleicher Methode (gesamt 19,6 %).",
   "beispiele": [
     {
       "datei": "zuerich.flac",

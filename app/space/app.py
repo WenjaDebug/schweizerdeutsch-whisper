@@ -3,11 +3,15 @@
 Dieselbe Web-App wie lokal (server.py, static/), nur rechnet das Modell hier auf einer geteilten
 GPU von Hugging Face (ZeroGPU). Die GPU wird nur für die Dauer des Abschreibens belegt.
 
+Ist das GPU-Kontingent eines Besuchers aufgebraucht, rechnet die schnelle int8-Version des Modells
+(faster-whisper) auf der CPU des Space weiter. Langsamer, aber die Seite funktioniert immer.
+
 Lokal (ohne ZeroGPU) läuft die Datei ebenfalls, dann auf CUDA, MPS oder CPU:
     MODEL_ID=models/large-v3-lauf6/best python app.py
 """
 import os
 import sys
+import threading
 
 import spaces  # muss vor torch geladen werden (ZeroGPU)
 import gradio as gr
@@ -19,8 +23,11 @@ sys.path.insert(0, HIER)
 import engine  # noqa: E402
 
 MODEL_ID = os.environ.get("MODEL_ID", "WenjaDebug/whisper-large-v3-schweizerdeutsch")
+CPU_MODEL_ID = os.environ.get("CPU_MODEL_ID", MODEL_ID + "-ct2")
 SR = engine.SR
 _pipe = None
+_cpu = None
+_cpu_lock = threading.Lock()
 
 
 def _device():
@@ -29,7 +36,52 @@ def _device():
     return "mps" if torch.backends.mps.is_available() else "cpu"
 
 
-@spaces.GPU(duration=40)
+def _gpu_dauer(audio, beam_size):
+    """So viele Sekunden GPU werden reserviert: wenig, damit auch ein fast leeres Kontingent reicht."""
+    return min(60, 10 + int(len(audio) / SR * 0.3))
+
+
+def _cpu_kerne():
+    """Wirklich verfügbare Kerne (Container-Grenze), nicht die des ganzen Servers."""
+    try:
+        quota, periode = open("/sys/fs/cgroup/cpu.max").read().split()
+        if quota != "max":
+            return max(1, int(int(quota) / int(periode)))
+    except Exception:
+        pass
+    try:
+        return max(1, min(len(os.sched_getaffinity(0)), 8))
+    except Exception:
+        return 4
+
+
+def _cpu_modell():
+    global _cpu
+    with _cpu_lock:
+        if _cpu is None:
+            from faster_whisper import WhisperModel
+            kerne = _cpu_kerne()
+            print(f"Lade {CPU_MODEL_ID} für die CPU ({kerne} Kerne) ...", flush=True)
+            _cpu = WhisperModel(CPU_MODEL_ID, device="cpu", compute_type="int8", cpu_threads=kerne)
+            print("CPU-Modell bereit", flush=True)
+    return _cpu
+
+
+def _auf_cpu(audio):
+    segs, _ = _cpu_modell().transcribe(audio, language="de", task="transcribe", beam_size=1,
+                                       vad_filter=len(audio) > 30 * SR, condition_on_previous_text=False)
+    for s in segs:
+        if s.no_speech_prob > 0.6 and s.avg_logprob < -1.0:
+            continue
+        yield round(s.start, 2), round(s.end, 2), s.text.strip()
+
+
+def _ist_kontingent(e):
+    t = f"{type(e).__name__} {e}".lower()
+    return "zerogpu" in t or "quota" in t or "gpu limit" in t or "gpu task" in t or "no gpu" in t
+
+
+@spaces.GPU(duration=_gpu_dauer)
 def _abschreiben(audio, beam_size):
     """Läuft auf der GPU. Gibt die Abschnitte als (start, end, text) zurück."""
     out = _pipe({"raw": audio, "sampling_rate": SR}, return_timestamps=True,
@@ -54,12 +106,21 @@ class GPUEngine(engine.Engine):
 
     def _roh(self, audio, beam_size):
         with self.lock:
-            for start, end, text in _abschreiben(audio, beam_size):
+            try:
+                teile = _abschreiben(audio, beam_size)
+            except Exception as e:
+                if not _ist_kontingent(e):
+                    raise
+                print(f"GPU nicht verfügbar ({type(e).__name__}), rechne auf der CPU", flush=True)
+                teile = _auf_cpu(audio)
+            for start, end, text in teile:
                 if text:
                     yield {"start": start, "end": end, "text": text}
 
 
 engine.Engine = GPUEngine
+if os.environ.get("SPACES_ZERO_GPU"):
+    threading.Thread(target=_cpu_modell, daemon=True).start()  # Rückfallebene schon beim Start laden
 os.environ.setdefault("MODEL_ID", MODEL_ID)
 sys.argv = [sys.argv[0], "--live", "aus", "--markieren", "aus", "--sammeln", "aus",
             "--max-sec", os.environ.get("MAX_SEC", "120"), "--beam", os.environ.get("BEAM", "5"),
