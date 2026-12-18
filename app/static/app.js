@@ -56,7 +56,9 @@ async function loadInfo() {
   $("model-line").textContent = INFO.demo
     ? "Demo-Modus: kein Modell geladen, der Text ist ein Platzhalter."
     : `Modell: ${INFO.modell_name} (${INFO.modell_version || ""}), läuft auf ${INFO.geraet}`;
-  if (INFO.max_sec && INFO.max_sec <= 180) els.empty.textContent += ` Pro Aufnahme höchstens ${INFO.max_sec} Sekunden.`;
+  if (INFO.max_sec && INFO.max_sec <= 180) $("empty-hint").textContent += ` Pro Aufnahme höchstens ${INFO.max_sec} Sekunden.`;
+  renderStats(INFO.ergebnisse || [], INFO.kantone || []);
+  renderDemo(INFO.vergleich || []);
   renderCompare(INFO.vergleich || []);
   renderCantons(INFO.kantone || [], INFO.ergebnisse || []);
   renderFacts(INFO.fakten || []);
@@ -69,9 +71,42 @@ const KT = { AG: "Aargau", AI: "Appenzell I.", AR: "Appenzell A.", BE: "Bern", B
 const pct = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+// Kennzahlen unter dem Titel
+function renderStats(erg, kt) {
+  const box = $("stats"), items = [];
+  const minus = (r) => "−" + Math.round((1 - r.modell / r.basis) * 100) + " %";
+  if (erg[0]) items.push([minus(erg[0]), "falsche Wörter über alle Dialekte"]);
+  if (erg[1]) items.push([minus(erg[1]), `falsche Wörter im ${erg[1].titel}`]);
+  if (kt.length) items.push([String(kt.length), "Kantone im Test, nur fremde Stimmen"]);
+  if (!items.length) return;
+  for (const [v, l] of items) { const d = el("div"); d.append(el("dt", null, l), el("dd", null, v)); box.appendChild(d); }
+  box.hidden = false;
+}
+
+// Leeres Textblatt: wechselnde Beispiele aus dem Testset
+function renderDemo(list) {
+  if (!list.length) return;
+  const fig = $("demo"), dots = $("demo-dots");
+  let i = 0, timer = 0;
+  const show = (k) => {
+    i = (k + list.length) % list.length;
+    const v = list[i];
+    $("demo-kt").textContent = `Beispiel aus dem Test · ${KT[v.kt] || v.kt}`;
+    $("demo-a").textContent = v.whisper; $("demo-b").textContent = v.modell;
+    dots.querySelectorAll("i").forEach((d, j) => d.classList.toggle("on", j === i));
+    fig.classList.remove("swap"); void fig.offsetWidth; fig.classList.add("swap");
+  };
+  list.forEach(() => dots.appendChild(el("i")));
+  fig.hidden = false; show(0);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = () => { if (!document.hidden && !els.empty.hidden) show(i + 1); };
+  if (!still && list.length > 1) timer = setInterval(tick, 4500);
+  fig.addEventListener("click", () => { show(i + 1); clearInterval(timer); timer = still ? 0 : setInterval(tick, 4500); });
+}
+
 function renderCompare(list) {
   const box = $("compare");
-  if (!list.length) { box.closest(".model-inner").querySelector("h2").hidden = true; box.hidden = true; return; }
+  if (!list.length) { const inner = box.closest(".model-inner"); inner.querySelector(".kicker").hidden = true; inner.querySelector("h2").hidden = true; box.hidden = true; return; }
   for (const v of list) {
     const row = el("div", "compare-row"); row.setAttribute("role", "row");
     const kt = el("span", "kt", v.kt); kt.setAttribute("role", "cell");

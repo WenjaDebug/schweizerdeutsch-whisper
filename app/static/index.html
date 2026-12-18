@@ -68,6 +68,7 @@
         <span class="examples-label">Mit einer Aufnahme ausprobieren:</span>
         <div class="chips" id="chips"></div>
       </div>
+      <dl class="stats" id="stats" hidden></dl>
     </section>
 
     <!-- Rechts: der Text -->
@@ -76,7 +77,14 @@
         <h2 class="sheet-title">Text</h2>
         <span class="meta" id="meta"></span>
       </div>
-      <p class="empty" id="empty">Dein Text erscheint hier, Satz für Satz. Nimm etwas auf, lade eine Datei hoch oder probier eine Beispielaufnahme.</p>
+      <div class="empty" id="empty">
+        <figure class="demo" id="demo" hidden aria-label="Beispiel aus dem Testset">
+          <figcaption class="demo-cap"><span id="demo-kt"></span><span class="demo-dots" id="demo-dots" aria-hidden="true"></span></figcaption>
+          <p class="demo-row"><span class="demo-who">Whisper hört</span><span class="wrong" id="demo-a"></span></p>
+          <p class="demo-row"><span class="demo-who"><span data-cfg="name">Gschribe</span> schreibt</span><span class="demo-right" id="demo-b"></span></p>
+        </figure>
+        <p class="empty-hint" id="empty-hint">Dein Text erscheint hier, Satz für Satz. Nimm etwas auf, lade eine Datei hoch oder probier eine Beispielaufnahme.</p>
+      </div>
       <div class="result-text" id="result-text" contenteditable="true" spellcheck="false" aria-label="Erkannter Text, bearbeitbar" hidden></div>
       <div class="skeleton" id="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
       <audio id="player" controls preload="none" hidden></audio>
@@ -116,6 +124,7 @@
   <!-- Das Modell -->
   <section class="model" id="modell">
     <div class="model-inner">
+      <p class="kicker">Vergleich</p>
       <h2>Wo Whisper danebenliegt</h2>
       <p class="section-lead">Das Original-Whisper von OpenAI hört oft nur Laute. Gschribe versteht den Satz.</p>
       <div class="compare" id="compare" role="table" aria-label="Vergleich Whisper und Gschribe">
@@ -127,7 +136,8 @@
       </div>
       <p class="fine" data-cfg="vergleich_hinweis"></p>
 
-      <h2 class="h2-gap">Falsche Wörter pro Kanton</h2>
+      <p class="kicker h2-gap">Ergebnisse</p>
+      <h2>Falsche Wörter pro Kanton</h2>
       <p class="section-lead" id="kanton-lead"></p>
       <div class="legend" aria-hidden="true">
         <span><i class="dot dot-a"></i>Whisper large-v3</span>
@@ -137,19 +147,24 @@
       <p class="fine" data-cfg="ergebnisse_hinweis"></p>
       <p class="fine" id="spc-line"></p>
 
-      <h2 class="h2-gap">Was dahintersteckt</h2>
+      <p class="kicker h2-gap">Technik</p>
+      <h2>Was dahintersteckt</h2>
       <dl class="facts" id="facts"></dl>
     </div>
   </section>
 
   <footer class="foot">
-    <p>Aufnahmen werden nur abgeschrieben und nicht gespeichert.</p>
-    <p class="foot-links">
-      <span>Ein Projekt von <span data-cfg="autor"></span></span>
-      <a id="link-github2" href="#" target="_blank" rel="noopener">GitHub</a>
-      <a id="link-model" href="#" target="_blank" rel="noopener">Modell auf Hugging Face</a>
-      <a href="/api/docs" target="_blank" rel="noopener">API</a>
-    </p>
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="24" height="24"><span data-cfg="name">Gschribe</span></a>
+        <p>Ein Projekt von <span data-cfg="autor"></span>. Aufnahmen werden nur abgeschrieben und nicht gespeichert.</p>
+      </div>
+      <nav class="foot-links" aria-label="Links">
+        <a id="link-github2" href="#" target="_blank" rel="noopener">Quellcode auf GitHub</a>
+        <a id="link-model" href="#" target="_blank" rel="noopener">Modell auf Hugging Face</a>
+        <a href="/api/docs" target="_blank" rel="noopener">API</a>
+      </nav>
+    </div>
     <p class="fine" id="model-line"></p>
   </footer>
 
