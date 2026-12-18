@@ -1,0 +1,212 @@
+{
+  "_hinweis": "Alles, was die App anzeigt, steht hier. Nach einem neuen Lauf nur 'modell_version' und 'ergebnisse' anpassen. Server neu starten, fertig.",
+  "name": "Gschribe",
+  "untertitel": "Schweizerdeutsch reden. Hochdeutsch lesen.",
+  "beschreibung": "Gschribe hört Schweizerdeutsch und schreibt hochdeutschen Text. Ein feinabgestimmtes Whisper-Modell, trainiert mit Aufnahmen aus allen Dialektregionen.",
+  "autor": "Benjamin Dorn",
+  "modell_version": "Lauf 6, Dezember 2026",
+  "links": {
+    "github": "https://github.com/WenjaDebug/schweizerdeutsch-whisper",
+    "modell": "https://huggingface.co/WenjaDebug/whisper-large-v3-schweizerdeutsch"
+  },
+  "ergebnisse": [
+    {
+      "titel": "Alle Dialektregionen",
+      "detail": "2900 Aufnahmen · 17 Kantone · nur Personen, die im Training nie vorkamen",
+      "basis": 0.241,
+      "modell": 0.198
+    },
+    {
+      "titel": "Berner Grossrat",
+      "detail": "100 Ausschnitte aus Parlamentsreden, freie Sprache",
+      "basis": 0.18,
+      "modell": 0.108
+    }
+  ],
+  "ergebnisse_hinweis": "Wortfehlerrate (WER): Anteil falscher Wörter. Weniger ist besser. Vergleich: Whisper large-v3 von OpenAI ohne Training.",
+  "beispiele": [
+    {
+      "datei": "zuerich.flac",
+      "label": "Zürich"
+    },
+    {
+      "datei": "bern.flac",
+      "label": "Bern"
+    },
+    {
+      "datei": "wallis.flac",
+      "label": "Wallis"
+    }
+  ],
+  "kantone": [
+    {
+      "kt": "VS",
+      "name": "Wallis",
+      "n": 100,
+      "basis": 0.333,
+      "modell": 0.266
+    },
+    {
+      "kt": "FR",
+      "name": "Freiburg",
+      "n": 50,
+      "basis": 0.32,
+      "modell": 0.244
+    },
+    {
+      "kt": "GR",
+      "name": "Graubünden",
+      "n": 40,
+      "basis": 0.31,
+      "modell": 0.173
+    },
+    {
+      "kt": "TG",
+      "name": "Thurgau",
+      "n": 80,
+      "basis": 0.28,
+      "modell": 0.234
+    },
+    {
+      "kt": "SO",
+      "name": "Solothurn",
+      "n": 200,
+      "basis": 0.271,
+      "modell": 0.24
+    },
+    {
+      "kt": "ZG",
+      "name": "Zug",
+      "n": 80,
+      "basis": 0.267,
+      "modell": 0.214
+    },
+    {
+      "kt": "BE",
+      "name": "Bern",
+      "n": 780,
+      "basis": 0.247,
+      "modell": 0.195
+    },
+    {
+      "kt": "BL",
+      "name": "Basel-Land",
+      "n": 80,
+      "basis": 0.246,
+      "modell": 0.216
+    },
+    {
+      "kt": "AG",
+      "name": "Aargau",
+      "n": 330,
+      "basis": 0.243,
+      "modell": 0.192
+    },
+    {
+      "kt": "SG",
+      "name": "St. Gallen",
+      "n": 320,
+      "basis": 0.231,
+      "modell": 0.186
+    },
+    {
+      "kt": "ZH",
+      "name": "Zürich",
+      "n": 510,
+      "basis": 0.216,
+      "modell": 0.176
+    },
+    {
+      "kt": "LU",
+      "name": "Luzern",
+      "n": 110,
+      "basis": 0.214,
+      "modell": 0.195
+    },
+    {
+      "kt": "UR",
+      "name": "Uri",
+      "n": 100,
+      "basis": 0.209,
+      "modell": 0.183
+    },
+    {
+      "kt": "SH",
+      "name": "Schaffhausen",
+      "n": 10,
+      "basis": 0.202,
+      "modell": 0.223
+    },
+    {
+      "kt": "NW",
+      "name": "Nidwalden",
+      "n": 10,
+      "basis": 0.182,
+      "modell": 0.172
+    },
+    {
+      "kt": "SZ",
+      "name": "Schwyz",
+      "n": 60,
+      "basis": 0.163,
+      "modell": 0.129
+    },
+    {
+      "kt": "GL",
+      "name": "Glarus",
+      "n": 40,
+      "basis": 0.136,
+      "modell": 0.119
+    }
+  ],
+  "vergleich_hinweis": "Ausgewählte Sätze aus dem Testset. Die Sprecherinnen und Sprecher kamen im Training nie vor.",
+  "vergleich": [
+    {
+      "kt": "BE",
+      "whisper": "Ich bin Chirikaka der Bricht.",
+      "modell": "Ich bin entschieden gegen diesen Bericht."
+    },
+    {
+      "kt": "SZ",
+      "whisper": "Apervoralitas.",
+      "modell": "Aber woran liegt das?"
+    },
+    {
+      "kt": "GR",
+      "whisper": "Lokomotiva in der Handbremse K.",
+      "modell": "Die Lokomotiven hatten eine Handbremse."
+    },
+    {
+      "kt": "UR",
+      "whisper": "Du hättest nicht geboten.",
+      "modell": "Tötet nicht den Boten."
+    },
+    {
+      "kt": "VS",
+      "whisper": "Schlafgürtel",
+      "modell": "Schlaf gut!"
+    }
+  ],
+  "fakten": [
+    [
+      "Grundmodell",
+      "OpenAI Whisper large-v3 (1.5 Mrd. Parameter)"
+    ],
+    [
+      "Training",
+      "LoRA-Feinabstimmung auf einer NVIDIA A40, rund 2.5 Stunden"
+    ],
+    [
+      "Daten",
+      "79 h Berner Grossrat (SPC_R, CC BY 4.0), 4.8 h Dialektaufnahmen aus 17 Kantonen (FHNW, MIT) und eigene Aufnahmen mit Alltagswortschatz"
+    ],
+    [
+      "Test",
+      "2900 Aufnahmen von 91 Personen, getrennt nach Person"
+    ],
+    [
+      "Lizenz",
+      "MIT, frei nutzbar"
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+# Zusätzlich für das Diktier-Programm (diktat.py)
+sounddevice
+pynput
+pyperclip

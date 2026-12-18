@@ -1,0 +1,6 @@
+transformers==5.20.2
+accelerate
+numpy
+soundfile
+av
+python-multipart

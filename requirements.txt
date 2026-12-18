@@ -1,0 +1,23 @@
+# Mac / lokal (Python 3.11). Getestet mit: torch 2.15, transformers 5.23, faster-whisper 1.2.1,
+# ctranslate2 4.9, gradio 6.32, huggingface_hub 2.4
+torch
+torchaudio
+transformers>=5.0
+datasets[audio]
+accelerate
+peft
+evaluate
+jiwer
+sacrebleu
+librosa
+soundfile
+scikit-learn
+pandas
+gradio
+fastapi
+uvicorn
+python-multipart
+av
+faster-whisper>=1.2
+ctranslate2>=4.9
+huggingface_hub

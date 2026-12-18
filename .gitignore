@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.DS_Store
+data/*
+!data/dialekt_split.tsv
+models/
+results/
+*.log
+*.wav
+*.mp3
+release/out/
+app/.zertifikat/
+app/space_out/

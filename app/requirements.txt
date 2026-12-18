@@ -1,0 +1,11 @@
+# Web-App (server.py) und gemeinsamer Modell-Code (engine.py)
+fastapi
+uvicorn
+python-multipart
+numpy
+soundfile
+av
+faster-whisper==1.2.1
+ctranslate2==4.9.0
+# optional, für normale (nicht ct2) Modelle: transformers, torch
+# optional, für update_stats.py: jiwer

@@ -1,0 +1,869 @@
+# Gschribe-Wortliste: feste Korrekturen nach dem Abschreiben.
+# Pro Zeile:  was das Modell schreibt <TAB> was stehen soll
+# Gross/klein ist beim Suchen egal, es zählen nur ganze Wörter. Am Satzanfang wird der Ersatz gross geschrieben.
+# Längere Einträge gehen vor kürzeren («in die Posten gehen» vor «Posten gehen»).
+# Neue Zeile dazu, Server neu starten, fertig. Nur eindeutige Fälle eintragen:
+# Wörter, die es auf Hochdeutsch auch gibt (Posten, Kübel, Puff, Anke, Kappe ...), nur in festen Wendungen.
+# Schweizer Hochdeutsch bleibt absichtlich stehen: Velo, Trottoir, Perron, Billett, Glace, Poulet, Rahm,
+# Ferien, Spital, Abwart, Lift, Matur, Znüni, Zvieri, Nachtessen ...
+
+# ---- A. Fehler, die das Modell bei eigenen Testaufnahmen wirklich gemacht hat
+Hoi zäme	Hallo zusammen
+Hoi zusammen	Hallo zusammen
+Hoi	Hallo
+Sali zäme	Hallo zusammen
+Sali	Hallo
+Grüezi mitenand	Guten Tag zusammen
+Grüezi miteinander	Guten Tag zusammen
+Grüße miteinander	Guten Tag zusammen
+Grüezi	Guten Tag
+Merci vilmal	Vielen Dank
+Merci vielmal	Vielen Dank
+En Guete	Guten Appetit
+Exgüsi	Entschuldigung
+in die Posten gehen	einkaufen gehen
+in den Posten gehen	einkaufen gehen
+zum Posten gehen	einkaufen gehen
+Posten gehen	einkaufen gehen
+posten gegangen	einkaufen gegangen
+go posten	einkaufen gehen
+poschte	einkaufen
+poschten	einkaufen
+den Post-In-Sack	die Einkaufstasche
+Post-In-Sack	Einkaufstasche
+Poschtisack	Einkaufstasche
+Resti	Restaurant
+ins Reste	ins Restaurant
+im Reste	im Restaurant
+in ein Reste	in ein Restaurant
+ein Reste	ein Restaurant
+einem Reste	einem Restaurant
+irgendeinem Reste	irgendeinem Restaurant
+in den Stadt	in die Stadt
+zu Nachtessen	zum Nachtessen
+mein Großbruder	meine Grossmutter
+Großbruder	Grossmutter
+Grossbruder	Grossmutter
+das Büsi	das Kätzchen
+Büsi	Kätzchen
+Gotte	Patentante
+mein Göttin	mein Patenonkel
+Götti	Patenonkel
+Wegli	Brötchen
+Weggli	Brötchen
+mit Wegli und Anke	mit Brötchen und Butter
+und Anke	und Butter
+Hosensack	Hosentasche
+im Hosensack	in der Hosentasche
+in meinem Hosensack	in meiner Hosentasche
+Pfannenlappen	Topflappen
+Gespänchen	Spielkameraden
+Gspänli	Spielkameraden
+hundsmüde	erschöpft
+Trübel	Johannisbeeren
+die Kiesi	die Kirschen
+Kiesi	Kirschen
+den Camion	einen Lastwagen
+Camion	Lastwagen
+bis Ende Monat zügeln	bis Ende Monat umziehen
+müssen zügeln	müssen umziehen
+zügeln	umziehen
+verhebt nicht	hält nicht
+habe es präsent	habe es eilig
+habe es pressant	habe es eilig
+Töff	Motorrad
+mein Gotti	mein Patenonkel
+meinem Gotti	meinem Patenonkel
+meinen Gotti	meinen Patenonkel
+Nasenstuhl	Taschentuch
+Nasentuch	Taschentuch
+überall ein Puff	überall ein Durcheinander
+so ein Puff	so ein Durcheinander
+ein riesiges Puff	ein riesiges Durcheinander
+lupfen	anheben
+
+# ---- B. Aus einer eigenen Liste «Schweizerdeutsch – Hochdeutsch» (Dialekt-Schreibweisen und eingedeutschte Varianten)
+
+# 1. Verben und Tätigkeiten
+bädele	baden
+pressiere	beeilen
+pressire	beeilen
+bscheisse	betrügen
+bschiisse	betrügen
+brötle	grillieren
+diskutire	diskutieren
+debattiere	diskutieren
+debattire	diskutieren
+chotze	erbrechen
+fähle	fehlen
+mangle	fehlen
+schäkere	flirten
+verhebe	standhalten
+gäune	gähnen
+verzelle	erzählen
+gnüsse	geniessen
+grilliere	grillieren
+grillire	grillieren
+gumpe	hüpfen
+mötzle	jammern
+chlätere	klettern
+klätere	klettern
+chragsle	klettern
+kragsle	klettern
+chläckere	kleckern
+kläckere	kleckern
+lüüte	klingeln
+chlopfe	klopfen
+schmutze	küssen
+müntsche	küssen
+lüüge	lügen
+flunkere	lügen
+motze	meckern
+schlecke	naschen
+schwätze	reden
+seckle	rennen
+schmöcke	riechen
+gigampfe	schaukeln
+schupfe	schieben
+spile	spielen
+spüütze	spucken
+chlau	stehlen
+chlaue	stehlen
+striichle	streicheln
+ghei	stürzen
+gheie	stürzen
+halbiere	teilen
+halbire	teilen
+trööle	trödeln
+unterschriibe	unterschreiben
+abhau	verschwinden
+abhaue	verschwinden
+probire	versuchen
+brüele	weinen
+brüle	weinen
+rüere	werfen
+rüre	werfen
+wüsche	wischen
+fäge	wischen
+zih	ziehen
+
+# 2. Lebensmittel und Küche
+das Täfeli	der Bonbon
+des Täfeli	des Bonbon
+ein Täfeli	ein Bonbon
+dieses Täfeli	dieser Bonbon
+Täfeli	Bonbon
+das Zältli	der Bonbon
+des Zältli	des Bonbon
+ein Zältli	ein Bonbon
+dieses Zältli	dieser Bonbon
+Zältli	Bonbon
+Brötli	Brötchen
+Weggli	Brötchen
+Ankeschnitte	Butterbrot
+Kampignon	Champignon
+das Erbsli	die Erbsen
+dem Erbsli	den Erbsen
+die Erbsli	die Erbsen
+Erbsli	Erbsen
+Nüsslisalat	Feldsalat
+das Hacktätschli	die Frikadelle
+dem Hacktätschli	der Frikadelle
+des Hacktätschli	der Frikadelle
+ein Hacktätschli	eine Frikadelle
+einem Hacktätschli	einer Frikadelle
+eines Hacktätschli	einer Frikadelle
+kein Hacktätschli	keine Frikadelle
+keinem Hacktätschli	keiner Frikadelle
+mein Hacktätschli	meine Frikadelle
+meinem Hacktätschli	meiner Frikadelle
+dein Hacktätschli	deine Frikadelle
+deinem Hacktätschli	deiner Frikadelle
+sein Hacktätschli	seine Frikadelle
+seinem Hacktätschli	seiner Frikadelle
+unser Hacktätschli	unsere Frikadelle
+unserem Hacktätschli	unserer Frikadelle
+dieses Hacktätschli	diese Frikadelle
+diesem Hacktätschli	dieser Frikadelle
+Hacktätschli	Frikadelle
+Zmorge	Frühstück
+das Guetzli	die Kekse
+dem Guetzli	den Kekse
+die Guetzli	die Kekse
+Guetzli	Kekse
+das Gutzli	die Kekse
+dem Gutzli	den Kekse
+die Gutzli	die Kekse
+Gutzli	Kekse
+Ghackets	Gehacktes
+das Heubeeri	die Heidelbeeren
+dem Heubeeri	den Heidelbeeren
+die Heubeeri	die Heidelbeeren
+Heubeeri	Heidelbeeren
+das Trübeli	die Johannisbeeren
+dem Trübeli	den Johannisbeeren
+die Trübeli	die Johannisbeeren
+Trübeli	Johannisbeeren
+Härdöpfel	Kartoffeln
+das Chriesi	die Kirschen
+dem Chriesi	den Kirschen
+die Chriesi	die Kirschen
+Chriesi	Kirschen
+das Chrisi	die Kirschen
+dem Chrisi	den Kirschen
+die Chrisi	die Kirschen
+Chrisi	Kirschen
+das Kriesi	die Kirschen
+dem Kriesi	den Kirschen
+die Kriesi	die Kirschen
+Kriesi	Kirschen
+das Krisi	die Kirschen
+dem Krisi	den Kirschen
+die Krisi	die Kirschen
+Krisi	Kirschen
+Chopfsalat	Kopfsalat
+Lebchuche	Lebkuchen
+Lebchueche	Lebkuchen
+das Rübli	die Karotte
+dem Rübli	der Karotte
+des Rübli	der Karotte
+ein Rübli	eine Karotte
+einem Rübli	einer Karotte
+eines Rübli	einer Karotte
+kein Rübli	keine Karotte
+keinem Rübli	keiner Karotte
+mein Rübli	meine Karotte
+meinem Rübli	meiner Karotte
+dein Rübli	deine Karotte
+deinem Rübli	deiner Karotte
+sein Rübli	seine Karotte
+seinem Rübli	seiner Karotte
+unser Rübli	unsere Karotte
+unserem Rübli	unserer Karotte
+dieses Rübli	diese Karotte
+diesem Rübli	dieser Karotte
+Rübli	Karotte
+das Rüebli	die Karotte
+dem Rüebli	der Karotte
+des Rüebli	der Karotte
+ein Rüebli	eine Karotte
+einem Rüebli	einer Karotte
+eines Rüebli	einer Karotte
+kein Rüebli	keine Karotte
+keinem Rüebli	keiner Karotte
+mein Rüebli	meine Karotte
+meinem Rüebli	meiner Karotte
+dein Rüebli	deine Karotte
+deinem Rüebli	deiner Karotte
+sein Rüebli	seine Karotte
+seinem Rüebli	seiner Karotte
+unser Rüebli	unsere Karotte
+unserem Rüebli	unserer Karotte
+dieses Rüebli	diese Karotte
+diesem Rüebli	dieser Karotte
+Rüebli	Karotte
+Türgge	Mais
+das Confi	die Marmelade
+dem Confi	der Marmelade
+des Confi	der Marmelade
+ein Confi	eine Marmelade
+einem Confi	einer Marmelade
+eines Confi	einer Marmelade
+kein Confi	keine Marmelade
+keinem Confi	keiner Marmelade
+mein Confi	meine Marmelade
+meinem Confi	meiner Marmelade
+dein Confi	deine Marmelade
+deinem Confi	deiner Marmelade
+sein Confi	seine Marmelade
+seinem Confi	seiner Marmelade
+unser Confi	unsere Marmelade
+unserem Confi	unserer Marmelade
+dieses Confi	diese Marmelade
+diesem Confi	dieser Marmelade
+Confi	Marmelade
+Zmittag	Mittagessen
+Müeslischüssle	Müslischale
+Müslischüssle	Müslischale
+das Eierschwämmli	die Eierschwämme
+dem Eierschwämmli	den Eierschwämme
+die Eierschwämmli	die Eierschwämme
+Eierschwämmli	Eierschwämme
+das Eirschwämmli	die Eierschwämme
+dem Eirschwämmli	den Eierschwämme
+die Eirschwämmli	die Eierschwämme
+Eirschwämmli	Eierschwämme
+Pflume	Pflaume
+Röslichöhl	Rosenkohl
+das Nuggi	der Schnuller
+des Nuggi	des Schnuller
+ein Nuggi	ein Schnuller
+dieses Nuggi	dieser Schnuller
+Nuggi	Schnuller
+Schweinsbrate	Schweinebraten
+Schwiinsbrate	Schweinebraten
+Selleri	Sellerie
+das Chruselbeeri	der Stachelbeere
+des Chruselbeeri	des Stachelbeere
+ein Chruselbeeri	ein Stachelbeere
+dieses Chruselbeeri	dieser Stachelbeere
+Chruselbeeri	Stachelbeere
+das Kruselbeeri	der Stachelbeere
+des Kruselbeeri	des Stachelbeere
+ein Kruselbeeri	ein Stachelbeere
+dieses Kruselbeeri	dieser Stachelbeere
+Kruselbeeri	Stachelbeere
+Baumnuss	Walnuss
+Weisschabis	Weisskohl
+Wiisschabis	Weisskohl
+Chöhl	Wirsing
+das Zucchetti	die Zucchini
+dem Zucchetti	der Zucchini
+des Zucchetti	der Zucchini
+ein Zucchetti	eine Zucchini
+einem Zucchetti	einer Zucchini
+eines Zucchetti	einer Zucchini
+kein Zucchetti	keine Zucchini
+keinem Zucchetti	keiner Zucchini
+mein Zucchetti	meine Zucchini
+meinem Zucchetti	meiner Zucchini
+dein Zucchetti	deine Zucchini
+deinem Zucchetti	deiner Zucchini
+sein Zucchetti	seine Zucchini
+seinem Zucchetti	seiner Zucchini
+unser Zucchetti	unsere Zucchini
+unserem Zucchetti	unserer Zucchini
+dieses Zucchetti	diese Zucchini
+diesem Zucchetti	dieser Zucchini
+Zucchetti	Zucchini
+Znacht	Abendessen
+
+# 3. Haushalt und Gegenstände
+Chübel	Abfalleimer
+Abwäschlumpe	Abwaschlappen
+Glätteise	Bügeleisen
+Poschtisack	Einkaufstasche
+Velostüüri	Velolenker
+Füürzüg	Feuerzeug
+Portemonnai	Geldbeutel
+Gschirrtuch	Geschirrtuch
+Gschirrtuech	Geschirrtuch
+Sprützchanne	Giesskanne
+Gümmeli	Gummiband
+Frottiertuch	Handtuch
+Frottiertuech	Handtuch
+Frottirtuch	Handtuch
+Frottirtuech	Handtuch
+Chüssi	Kissen
+Küssi	Kissen
+Chleiderbügel	Kleiderbügel
+Chleiderhenggel	Kleiderbügel
+Kleiderhenggel	Kleiderbügel
+Chaschte	Kleiderschrank
+Kaschte	Kleiderschrank
+Chläbband	Klebeband
+Kläbband	Klebeband
+Chelle	Kochlöffel
+Chüelschrank	Kühlschrank
+Chülschrank	Kühlschrank
+Küelschrank	Kühlschrank
+Külschrank	Kühlschrank
+Lätzli	Lätzchen
+Güselchübel	Abfalleimer
+Güsel	Abfall
+Chüder	Abfall
+Küder	Abfall
+Wallholz	Nudelholz
+Rägeschirm	Regenschirm
+Paraplü	Regenschirm
+Riissverschluss	Reissverschluss
+das Schublädli	die Schublade
+dem Schublädli	der Schublade
+des Schublädli	der Schublade
+ein Schublädli	eine Schublade
+einem Schublädli	einer Schublade
+eines Schublädli	einer Schublade
+kein Schublädli	keine Schublade
+keinem Schublädli	keiner Schublade
+mein Schublädli	meine Schublade
+meinem Schublädli	meiner Schublade
+dein Schublädli	deine Schublade
+deinem Schublädli	deiner Schublade
+sein Schublädli	seine Schublade
+seinem Schublädli	seiner Schublade
+unser Schublädli	unsere Schublade
+unserem Schublädli	unserer Schublade
+dieses Schublädli	diese Schublade
+diesem Schublädli	dieser Schublade
+Schublädli	Schublade
+Schubändel	Schuhbändel
+Schuebändel	Schuhbändel
+Servitte	Serviette
+Mundtuch	Serviette
+Mundtuech	Serviette
+Spigel	Spiegel
+Spiegu	Spiegel
+Spigu	Spiegel
+Spielzüg	Spielzeug
+Spilzüg	Spielzeug
+Staubsuuger	Staubsauger
+Zündhölzli	Streichholz
+Sacklampe	Taschenlampe
+Nastuch	Taschentuch
+Nastuech	Taschentuch
+Pfannelumpe	Topflappen
+Trinkbidon	Trinkflasche
+das Wöschchlüpperli	die Wäscheklammer
+dem Wöschchlüpperli	der Wäscheklammer
+des Wöschchlüpperli	der Wäscheklammer
+ein Wöschchlüpperli	eine Wäscheklammer
+einem Wöschchlüpperli	einer Wäscheklammer
+eines Wöschchlüpperli	einer Wäscheklammer
+kein Wöschchlüpperli	keine Wäscheklammer
+keinem Wöschchlüpperli	keiner Wäscheklammer
+mein Wöschchlüpperli	meine Wäscheklammer
+meinem Wöschchlüpperli	meiner Wäscheklammer
+dein Wöschchlüpperli	deine Wäscheklammer
+deinem Wöschchlüpperli	deiner Wäscheklammer
+sein Wöschchlüpperli	seine Wäscheklammer
+seinem Wöschchlüpperli	seiner Wäscheklammer
+unser Wöschchlüpperli	unsere Wäscheklammer
+unserem Wöschchlüpperli	unserer Wäscheklammer
+dieses Wöschchlüpperli	diese Wäscheklammer
+diesem Wöschchlüpperli	dieser Wäscheklammer
+Wöschchlüpperli	Wäscheklammer
+Wasserhane	Wasserhahn
+das Wolldecki	die Wolldecke
+dem Wolldecki	der Wolldecke
+des Wolldecki	der Wolldecke
+ein Wolldecki	eine Wolldecke
+einem Wolldecki	einer Wolldecke
+eines Wolldecki	einer Wolldecke
+kein Wolldecki	keine Wolldecke
+keinem Wolldecki	keiner Wolldecke
+mein Wolldecki	meine Wolldecke
+meinem Wolldecki	meiner Wolldecke
+dein Wolldecki	deine Wolldecke
+deinem Wolldecki	deiner Wolldecke
+sein Wolldecki	seine Wolldecke
+seinem Wolldecki	seiner Wolldecke
+unser Wolldecki	unsere Wolldecke
+unserem Wolldecki	unserer Wolldecke
+dieses Wolldecki	diese Wolldecke
+diesem Wolldecki	dieser Wolldecke
+Wolldecki	Wolldecke
+
+# 4. Menschen und Familie
+Bscheisser	Betrüger
+Bschiisser	Betrüger
+Tubel	Dummkopf
+Angsthaas	Feigling
+Schiisser	Feigling
+das Grosi	die Grossmutter
+dem Grosi	der Grossmutter
+des Grosi	der Grossmutter
+ein Grosi	eine Grossmutter
+einem Grosi	einer Grossmutter
+eines Grosi	einer Grossmutter
+kein Grosi	keine Grossmutter
+keinem Grosi	keiner Grossmutter
+mein Grosi	meine Grossmutter
+meinem Grosi	meiner Grossmutter
+dein Grosi	deine Grossmutter
+deinem Grosi	deiner Grossmutter
+sein Grosi	seine Grossmutter
+seinem Grosi	seiner Grossmutter
+unser Grosi	unsere Grossmutter
+unserem Grosi	unserer Grossmutter
+dieses Grosi	diese Grossmutter
+diesem Grosi	dieser Grossmutter
+Grosi	Grossmutter
+das Grossmueti	die Grossmutter
+dem Grossmueti	der Grossmutter
+des Grossmueti	der Grossmutter
+ein Grossmueti	eine Grossmutter
+einem Grossmueti	einer Grossmutter
+eines Grossmueti	einer Grossmutter
+kein Grossmueti	keine Grossmutter
+keinem Grossmueti	keiner Grossmutter
+mein Grossmueti	meine Grossmutter
+meinem Grossmueti	meiner Grossmutter
+dein Grossmueti	deine Grossmutter
+deinem Grossmueti	deiner Grossmutter
+sein Grossmueti	seine Grossmutter
+seinem Grossmueti	seiner Grossmutter
+unser Grossmueti	unsere Grossmutter
+unserem Grossmueti	unserer Grossmutter
+dieses Grossmueti	diese Grossmutter
+diesem Grossmueti	dieser Grossmutter
+Grossmueti	Grossmutter
+das Grossmuti	die Grossmutter
+dem Grossmuti	der Grossmutter
+des Grossmuti	der Grossmutter
+ein Grossmuti	eine Grossmutter
+einem Grossmuti	einer Grossmutter
+eines Grossmuti	einer Grossmutter
+kein Grossmuti	keine Grossmutter
+keinem Grossmuti	keiner Grossmutter
+mein Grossmuti	meine Grossmutter
+meinem Grossmuti	meiner Grossmutter
+dein Grossmuti	deine Grossmutter
+deinem Grossmuti	deiner Grossmutter
+sein Grossmuti	seine Grossmutter
+seinem Grossmuti	seiner Grossmutter
+unser Grossmuti	unsere Grossmutter
+unserem Grossmuti	unserer Grossmutter
+dieses Grossmuti	diese Grossmutter
+diesem Grossmuti	dieser Grossmutter
+Grossmuti	Grossmutter
+das Grosspapi	der Grossvater
+des Grosspapi	des Grossvater
+ein Grosspapi	ein Grossvater
+dieses Grosspapi	dieser Grossvater
+Grosspapi	Grossvater
+das Grossätti	der Grossvater
+des Grossätti	des Grossvater
+ein Grossätti	ein Grossvater
+dieses Grossätti	dieser Grossvater
+Grossätti	Grossvater
+Chnopf	Kleinkind
+Meitli	Mädchen
+Maitli	Mädchen
+das Mueti	die Mutter
+dem Mueti	der Mutter
+des Mueti	der Mutter
+ein Mueti	eine Mutter
+einem Mueti	einer Mutter
+eines Mueti	einer Mutter
+kein Mueti	keine Mutter
+keinem Mueti	keiner Mutter
+mein Mueti	meine Mutter
+meinem Mueti	meiner Mutter
+dein Mueti	deine Mutter
+deinem Mueti	deiner Mutter
+sein Mueti	seine Mutter
+seinem Mueti	seiner Mutter
+unser Mueti	unsere Mutter
+unserem Mueti	unserer Mutter
+dieses Mueti	diese Mutter
+diesem Mueti	dieser Mutter
+Mueti	Mutter
+Motzbrocke	Nörgler
+das Götti	der Patenonkel
+des Götti	des Patenonkel
+ein Götti	ein Patenonkel
+dieses Götti	dieser Patenonkel
+Götti	Patenonkel
+Gotte	Patentante
+Suehn	Sohn
+Suhn	Sohn
+Tschumpel	Tollpatsch
+Gspinner	Verrückter
+das Glünggi	der Dummkopf
+des Glünggi	des Dummkopf
+ein Glünggi	ein Dummkopf
+dieses Glünggi	dieser Dummkopf
+Glünggi	Dummkopf
+das Löli	der Dummkopf
+des Löli	des Dummkopf
+ein Löli	ein Dummkopf
+dieses Löli	dieser Dummkopf
+Löli	Dummkopf
+das Plagööri	der Angeber
+des Plagööri	des Angeber
+ein Plagööri	ein Angeber
+dieses Plagööri	dieser Angeber
+Plagööri	Angeber
+das Gspänli	der Spielkamerad
+des Gspänli	des Spielkamerad
+ein Gspänli	ein Spielkamerad
+dieses Gspänli	dieser Spielkamerad
+Gspänli	Spielkamerad
+Sturgrind	Dickkopf
+
+# 5. Tiere und Natur
+das Ameisi	die Ameise
+dem Ameisi	der Ameise
+des Ameisi	der Ameise
+ein Ameisi	eine Ameise
+einem Ameisi	einer Ameise
+eines Ameisi	einer Ameise
+kein Ameisi	keine Ameise
+keinem Ameisi	keiner Ameise
+mein Ameisi	meine Ameise
+meinem Ameisi	meiner Ameise
+dein Ameisi	deine Ameise
+deinem Ameisi	deiner Ameise
+sein Ameisi	seine Ameise
+seinem Ameisi	seiner Ameise
+unser Ameisi	unsere Ameise
+unserem Ameisi	unserer Ameise
+dieses Ameisi	diese Ameise
+diesem Ameisi	dieser Ameise
+Ameisi	Ameise
+das Ämbeisi	die Ameise
+dem Ämbeisi	der Ameise
+des Ämbeisi	der Ameise
+ein Ämbeisi	eine Ameise
+einem Ämbeisi	einer Ameise
+eines Ämbeisi	einer Ameise
+kein Ämbeisi	keine Ameise
+keinem Ämbeisi	keiner Ameise
+mein Ämbeisi	meine Ameise
+meinem Ämbeisi	meiner Ameise
+dein Ämbeisi	deine Ameise
+deinem Ämbeisi	deiner Ameise
+sein Ämbeisi	seine Ameise
+seinem Ämbeisi	seiner Ameise
+unser Ämbeisi	unsere Ameise
+unserem Ämbeisi	unserer Ameise
+dieses Ämbeisi	diese Ameise
+diesem Ämbeisi	dieser Ameise
+Ämbeisi	Ameise
+Eichhörnli	Eichhörnchen
+Eichchätzli	Eichhörnchen
+Änte	Ente
+das Söili	der Ferkel
+des Söili	des Ferkel
+ein Söili	ein Ferkel
+dieses Söili	dieser Ferkel
+Söili	Ferkel
+Glüewürmli	Glühwürmchen
+Glüwürmli	Glühwürmchen
+Heugümper	Grashüpfer
+Huehn	Huhn
+Huen	Huhn
+Güggel	Hahn
+Chüngel	Kaninchen
+Küngel	Kaninchen
+Rosschopf	Kaulquappe
+Büsi	Kätzchen
+Chrott	Kröte
+Krott	Kröte
+Libälle	Libelle
+Wasserjungfere	Libelle
+Marichäfer	Marienkäfer
+Mariechäfer	Marienkäfer
+Herrgottschäfer	Marienkäfer
+Schermaus	Maulwurf
+Schermuus	Maulwurf
+Meersöili	Meerschweinchen
+Mugge	Mücke
+Summervogel	Schmetterling
+Pfifolter	Schmetterling
+Söi	Schwein
+Spärling	Spatz
+Gitzi	Zicklein
+Glungge	Pfütze
+Hubel	Hügel
+Mocke	Felsbrocken
+Tannzapfe	Tannenzapfen
+Tannzäpfe	Tannenzapfen
+Chrottepösche	Löwenzahn
+Krottepösche	Löwenzahn
+Margritli	Gänseblümchen
+Gänseblüemli	Gänseblümchen
+Gänseblümli	Gänseblümchen
+Unchrut	Unkraut
+
+# 6. Kleidung und Körper
+Aazug	Anzug
+Badezüg	Badehose
+Buuch	Bauch
+Ranze	Bauch
+Buuchweh	Bauchweh
+Bruscht	Brust
+Chnöchel	Fussknöchel
+Gsicht	Gesicht
+Hemmli	Hemd
+das Füdli	der Hintern
+des Füdli	des Hintern
+ein Füdli	ein Hintern
+dieses Füdli	dieser Hintern
+Füdli	Hintern
+Hosesack	Hosentasche
+Hoseträger	Hosenträger
+Jagge	Jacke
+Tschoope	Jacke
+Chinn	Kinn
+Chopf	Kopf
+Chappe	Mütze
+Muul	Mund
+Gnack	Nacken
+Ohrfiige	Ohrfeige
+Chlapf	Ohrfeige
+Klapf	Ohrfeige
+das Bibeli	der Pickel
+des Bibeli	des Pickel
+ein Bibeli	ein Pickel
+dieses Bibeli	dieser Pickel
+Bibeli	Pickel
+das Hitzgi	der Schluckauf
+des Hitzgi	des Schluckauf
+ein Hitzgi	ein Schluckauf
+dieses Hitzgi	dieser Schluckauf
+Hitzgi	Schluckauf
+Pfnüsel	Schnupfen
+das Söckli	die Socke
+dem Söckli	der Socke
+des Söckli	der Socke
+ein Söckli	eine Socke
+einem Söckli	einer Socke
+eines Söckli	einer Socke
+kein Söckli	keine Socke
+keinem Söckli	keiner Socke
+mein Söckli	meine Socke
+meinem Söckli	meiner Socke
+dein Söckli	deine Socke
+deinem Söckli	deiner Socke
+sein Söckli	seine Socke
+seinem Söckli	seiner Socke
+unser Söckli	unsere Socke
+unserem Söckli	unserer Socke
+dieses Söckli	diese Socke
+diesem Söckli	dieser Socke
+Söckli	Socke
+Turnschu	Turnschuhe
+Turnschue	Turnschuhe
+Leibli	Unterhemd
+Liibli	Unterhemd
+Underhose	Unterhose
+das Wärzli	die Warze
+dem Wärzli	der Warze
+des Wärzli	der Warze
+ein Wärzli	eine Warze
+einem Wärzli	einer Warze
+eines Wärzli	einer Warze
+kein Wärzli	keine Warze
+keinem Wärzli	keiner Warze
+mein Wärzli	meine Warze
+meinem Wärzli	meiner Warze
+dein Wärzli	deine Warze
+deinem Wärzli	deiner Warze
+sein Wärzli	seine Warze
+seinem Wärzli	seiner Warze
+unser Wärzli	unsere Warze
+unserem Wärzli	unserer Warze
+dieses Wärzli	diese Warze
+diesem Wärzli	dieser Warze
+Wärzli	Warze
+Züpfe	Zopf
+
+# 7. Verkehr, Arbeit und öffentliches Leben
+Pannedienst	Pannendienst
+Pannedinst	Pannendienst
+das Poschtiwägeli	der Einkaufswagen
+des Poschtiwägeli	des Einkaufswagen
+ein Poschtiwägeli	ein Einkaufswagen
+dieses Poschtiwägeli	dieser Einkaufswagen
+Poschtiwägeli	Einkaufswagen
+Führerauswiis	Führerausweis
+Fuessgängerstreife	Fussgängerstreifen
+Fussgängerstreife	Fussgängerstreifen
+Prüefig	Prüfung
+Prüfig	Prüfung
+Lastwage	Lastwagen
+Camion	Lastwagen
+Töffli	Moped
+Parkiergebühr	Parkgebühr
+Parkirgebühr	Parkgebühr
+parkiere	parken
+parkire	parken
+Parkfeld	Parkplatz
+Portir	Pförtner
+Schmeir	Polizei
+Schmiir	Polizei
+Pensionirte	Rentner
+das Schueltäschti	der Schulranzen
+des Schueltäschti	des Schulranzen
+ein Schueltäschti	ein Schulranzen
+dieses Schueltäschti	dieser Schulranzen
+Schueltäschti	Schulranzen
+das Schultäschti	der Schulranzen
+des Schultäschti	des Schulranzen
+ein Schultäschti	ein Schulranzen
+dieses Schultäschti	dieser Schulranzen
+Schultäschti	Schulranzen
+Strasselampe	Strassenlaterne
+
+# 8. Adjektive und Eigenschaften
+gäbig	praktisch
+müehsam	anstrengend
+bequm	bequem
+bsoffe	betrunken
+tubelig	dumm
+durenand	durcheinander
+iifersüchtig	eifersüchtig
+gschpässig	eigenartig
+eibilde	eingebildet
+iibilde	eingebildet
+hundsmüd	erschöpft
+hundsmüed	erschöpft
+fräch	frech
+fründlich	freundlich
+gitzig	geizig
+gmüetlich	gemütlich
+gmütlich	gemütlich
+hässig	wütend
+gnervt	genervt
+gspannt	gespannt
+flängg	geschickt
+zwäg	gesund
+huderig	hektisch
+härzig	niedlich
+chläbrig	klebrig
+kläbrig	klebrig
+tüpflischeisserisch	kleinlich
+tüpflischiisserisch	kleinlich
+gschiid	klug
+luunisch	launisch
+luschtig	lustig
+wohlfiil	preiswert
+lätz	falsch
+gwitzt	schlau
+dräckig	schmutzig
+verläge	verlegen
+gspunne	verrückt
+gruusig	widerlich
+chleifitzig	winzig
+chliifitzig	winzig
+kleifitzig	winzig
+kliifitzig	winzig
+zfride	zufrieden
+
+# 9. Typisch schweizerdeutsche Wörter und Ausdrücke
+öpper	jemand
+niemer	niemand
+nimer	niemand
+mängisch	manchmal
+mehfach	mehrmals
+öppe	ungefähr
+zimli	ziemlich
+früener	früher
+früner	früher
+dennzumal	damals
+überal	überall
+allpott	immer wieder
+läider	leider
+villicht	vielleicht
+wahrschinli	wahrscheinlich
+gliich	trotzdem
+dihei	zu Hause
+abgmacht	einverstanden
+jänu	na ja
+Seich	Unsinn
+Gugus	Quatsch
+Chrampf	anstrengende Arbeit
+Büez	anstrengende Arbeit
+Büz	anstrengende Arbeit
+blödele	Unsinn machen
+Chleinigkeit	Kleinigkeit
+Chliinigkeit	Kleinigkeit
+Kliinigkeit	Kleinigkeit
+Bagatälle	Kleinigkeit
+Reschte	Reste
+Überblibsel	Reste
+
+# 10. Wörter mit unterschiedlicher Bedeutung
+schampar	sehr
+Usgaang	abendliches Ausgehen

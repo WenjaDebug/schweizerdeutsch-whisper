@@ -1,0 +1,37 @@
+{
+  "_hinweis": "Für ein neues Modell (z.B. Lauf 5) nur die Felder unter 'modell' und 'ergebnisse' anpassen, dann: python release/build_release.py",
+  "hf_user": "WenjaDebug",
+  "model_repo": "whisper-large-v3-schweizerdeutsch",
+  "ct2_repo": "whisper-large-v3-schweizerdeutsch-ct2",
+  "space_repo": "schweizerdeutsch-demo",
+  "github_url": "https://github.com/WenjaDebug/schweizerdeutsch-whisper",
+  "autor": "Benjamin Dorn",
+  "lizenz": "mit",
+  "lizenz_name": "MIT",
+  "modell": {
+    "version": "Lauf 6 (Dezember 2026)",
+    "ordner": "models/large-v3-lauf6/best",
+    "ct2_ordner": "models/large-v3-lauf6-ct2-int8",
+    "spc_stunden": "79",
+    "dialekt_stunden": "4.8",
+    "dialekt_aufnahmen": "2210",
+    "dialekt_personen": "71",
+    "dialekt_wiederholung": "3",
+    "zusatzdaten_de": "17 min eigene Aufnahmen mit Alltagswortschatz (293 Sätze mit 62 Alltagswörtern, 6-fach gewichtet; werden nicht veröffentlicht)",
+    "zusatzdaten_en": "17 min of our own recordings with everyday vocabulary (293 sentences covering 62 everyday words, weighted 6x; not published)",
+    "lora_r": "64",
+    "lora_alpha": "16",
+    "lernrate": "1e-4",
+    "batch": "16",
+    "bester_schritt": "1200",
+    "gpu": "1x NVIDIA A40 (RunPod), ca. 2.5 h"
+  },
+  "ergebnisse": {
+    "dialekt_csv_basis": "results/dialekt_whisper-large-v3_test.csv",
+    "dialekt_csv_modell": "results/dialekt_large-v3-lauf6_best_test.csv",
+    "spc_csv_modell": "results/large-v3-lauf6_best_test.csv",
+    "spc_basis_wer": 0.18,
+    "spc_basis_bleu": 74.1
+  },
+  "cpu_hinweis": "1 bis 3 s Rechenzeit pro Sekunde Audio (wird nach dem Test angepasst)"
+}

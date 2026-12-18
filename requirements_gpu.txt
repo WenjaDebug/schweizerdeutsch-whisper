@@ -1,0 +1,9 @@
+transformers>=5.0
+datasets[audio]>=4.0
+accelerate
+peft
+librosa
+soundfile
+jiwer
+sacrebleu
+pandas
