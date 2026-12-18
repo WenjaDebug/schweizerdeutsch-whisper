@@ -84,11 +84,13 @@ def _sprache(audio):
     return [(t["start"] / SR, t["end"] / SR) for t in ts]
 
 
-def _hat_sprache(start, end, bereiche, rand=0.5):
-    """True, wenn der Abschnitt start..end mindestens 0,2 s mit erkannter Sprache überlappt."""
-    if end is None or end <= start:
+def _hat_sprache(start, end, bereiche, dauer):
+    """True, wenn der Abschnitt start..end mindestens 0,25 s mit erkannter Sprache überlappt.
+    Whisper gibt beim letzten Abschnitt manchmal ein Ende nach dem Aufnahmeende an, deshalb kappen."""
+    end = dauer if end is None else min(end, dauer)
+    if end <= start:
         return True  # ohne brauchbare Zeitangabe lieber behalten
-    return sum(max(0.0, min(end, b + rand) - max(start, a - rand)) for a, b in bereiche) >= 0.2
+    return sum(max(0.0, min(end, b) - max(start, a)) for a, b in bereiche) >= 0.25
 
 
 def _ist_kontingent(e):
@@ -136,7 +138,7 @@ class GPUEngine(engine.Engine):
                 print(f"GPU nicht verfügbar ({type(e).__name__}), rechne auf der CPU", flush=True)
                 teile = _auf_cpu(audio)
             for start, end, text in teile:
-                if text and (bereiche is None or _hat_sprache(start, end, bereiche)):
+                if text and (bereiche is None or _hat_sprache(start, end, bereiche, len(audio) / SR)):
                     yield {"start": start, "end": end, "text": text}
 
 
