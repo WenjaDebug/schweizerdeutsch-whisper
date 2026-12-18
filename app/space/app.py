@@ -76,6 +76,21 @@ def _auf_cpu(audio):
         yield round(s.start, 2), round(s.end, 2), s.text.strip()
 
 
+def _sprache(audio):
+    """Abschnitte mit Sprache in Sekunden (Silero-VAD aus faster-whisper, läuft auf der CPU in Millisekunden).
+    Whisper erfindet bei Aufnahmen ohne Sprache gern Sätze wie «Vielen Dank.»; die werden so aussortiert."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    ts = get_speech_timestamps(audio.astype("float32"), VadOptions(min_silence_duration_ms=500, speech_pad_ms=200))
+    return [(t["start"] / SR, t["end"] / SR) for t in ts]
+
+
+def _hat_sprache(start, end, bereiche, rand=0.5):
+    """True, wenn der Abschnitt start..end mindestens 0,2 s mit erkannter Sprache überlappt."""
+    if end is None or end <= start:
+        return True  # ohne brauchbare Zeitangabe lieber behalten
+    return sum(max(0.0, min(end, b + rand) - max(start, a - rand)) for a, b in bereiche) >= 0.2
+
+
 def _ist_kontingent(e):
     t = f"{type(e).__name__} {e}".lower()
     return "zerogpu" in t or "quota" in t or "gpu limit" in t or "gpu task" in t or "no gpu" in t
@@ -105,6 +120,13 @@ class GPUEngine(engine.Engine):
         self.kind, self.device = "transformers", "ZeroGPU" if os.environ.get("SPACES_ZERO_GPU") else dev
 
     def _roh(self, audio, beam_size):
+        try:
+            bereiche = _sprache(audio)
+        except Exception as e:  # VAD ist nur ein Filter: im Fehlerfall alles abschreiben
+            print(f"VAD nicht verfügbar ({type(e).__name__}), ohne Sprachfilter", flush=True)
+            bereiche = None
+        if bereiche is not None and sum(b - a for a, b in bereiche) < 0.25:
+            return  # keine Sprache in der Aufnahme: nichts abschreiben, nichts erfinden
         with self.lock:
             try:
                 teile = _abschreiben(audio, beam_size)
@@ -114,7 +136,7 @@ class GPUEngine(engine.Engine):
                 print(f"GPU nicht verfügbar ({type(e).__name__}), rechne auf der CPU", flush=True)
                 teile = _auf_cpu(audio)
             for start, end, text in teile:
-                if text:
+                if text and (bereiche is None or _hat_sprache(start, end, bereiche)):
                     yield {"start": start, "end": end, "text": text}
 
 
