@@ -178,12 +178,15 @@ async def transcribe(request: Request, audio: UploadFile = File(...)):
                 if await request.is_disconnected():  # Seite wurde inzwischen geschlossen
                     return
                 t0 = time.time()
+                saetze = engine.transcribe(wav)
                 try:
-                    async for seg in iterate_in_threadpool(engine.transcribe(wav)):
+                    async for seg in iterate_in_threadpool(saetze):
                         yield line({"typ": "satz", **seg})
                 except Exception as e:  # Fehler im Modell: der Seite Bescheid geben statt abzubrechen
                     yield line({"typ": "fehler", "text": f"Fehler beim Abschreiben: {e}"})
                     return
+                finally:  # Seite mittendrin geschlossen: Modell sofort freigeben, sonst hängt die nächste Aufnahme
+                    saetze.close()
                 sek = time.time() - t0
                 yield line({"typ": "fertig", "rechenzeit": round(sek, 2),
                             "faktor": round(sek / max(len(wav) / SR, 0.1), 2)})
